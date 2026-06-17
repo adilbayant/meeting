@@ -1,0 +1,1389 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HybridMaster Pro - Dashboard Seleksi Rapat Hybrid</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'fadeIn': 'fadeIn 0.4s ease-out forwards',
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            '0%': { opacity: '0', transform: 'translateY(10px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #020617;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #1e293b;
+            border-radius: 9999px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #334155;
+        }
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-100 font-sans min-h-screen flex flex-col selection:bg-indigo-500/30 selection:text-white">
+
+    <!-- HEADER PREMIUM -->
+    <header class="border-b border-slate-900 bg-slate-950/80 backdrop-blur sticky top-0 z-50 px-6 py-4 flex flex-col md:flex-row justify-between items-center gap-4">
+        <div class="flex items-center gap-3">
+            <div class="bg-indigo-600 p-2.5 rounded-xl shadow-lg shadow-indigo-500/20">
+                <!-- Sparkles Icon SVG -->
+                <svg class="h-6 w-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
+                </svg>
+            </div>
+            <div>
+                <h1 class="text-xl font-extrabold tracking-tight bg-gradient-to-r from-white via-slate-200 to-slate-400 bg-clip-text text-transparent">
+                    HYBRIDMASTER PRO
+                </h1>
+                <p class="text-xs text-indigo-400 font-semibold tracking-wider uppercase">
+                    Dashboard Pendamping & Presentasi Seleksi Rapat Hybrid
+                </p>
+            </div>
+        </div>
+
+        <!-- Progres Tracker Dinamis -->
+        <div class="flex items-center gap-4 bg-slate-900/50 px-4 py-2 rounded-xl border border-slate-800">
+          <div class="text-right">
+            <div class="text-xs text-slate-400">Progres Pembelajaran Skenario</div>
+            <div id="progress-percent" class="text-sm font-bold text-emerald-400">0% Tuntas</div>
+          </div>
+          <div class="w-24 bg-slate-800 h-2 rounded-full overflow-hidden">
+            <div id="progress-bar" class="bg-emerald-400 h-full transition-all duration-500" style="width: 0%"></div>
+          </div>
+        </div>
+    </header>
+
+    <!-- WRAPPER UTAMA -->
+    <div class="max-w-7xl mx-auto p-4 sm:p-6 lg:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8 w-full flex-grow">
+        
+        <!-- SIDEBAR NAVIGASI (KIRI) -->
+        <nav class="lg:col-span-3 flex flex-row lg:flex-col gap-2 overflow-x-auto lg:overflow-visible pb-4 lg:pb-0 border-b lg:border-b-0 border-slate-900 custom-scrollbar sticky lg:top-24 h-fit">
+            <button onclick="switchTab('dashboard')" id="nav-dashboard" class="nav-btn flex items-center gap-3 px-4 py-3 rounded-xl font-semibold text-sm whitespace-nowrap w-full transition bg-indigo-600 text-white shadow-lg shadow-indigo-600/10">
+                <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7" />
+                </svg>
+                Ringkasan & Metrik Utama
+            </button>
+            
+            <button onclick="switchTab('dokumen')" id="nav-dokumen" class="nav-btn flex items-center gap-3 px-4 py-3 rounded-xl font-semibold text-sm whitespace-nowrap w-full transition text-slate-400 hover:text-white hover:bg-slate-900">
+                <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                </svg>
+                Generator Dokumen (8 File)
+            </button>
+            
+            <button onclick="switchTab('jadwal')" id="nav-jadwal" class="nav-btn flex items-center gap-3 px-4 py-3 rounded-xl font-semibold text-sm whitespace-nowrap w-full transition text-slate-400 hover:text-white hover:bg-slate-900">
+                <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                </svg>
+                Rencana 7 Hari Latihan
+            </button>
+
+            <button onclick="switchTab('skenario')" id="nav-skenario" class="nav-btn flex items-center gap-3 px-4 py-3 rounded-xl font-semibold text-sm whitespace-nowrap w-full transition text-slate-400 hover:text-white hover:bg-slate-900">
+                <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
+                </svg>
+                Skenario Solusi PT GTN
+            </button>
+
+            <button onclick="switchTab('timer')" id="nav-timer" class="nav-btn flex items-center gap-3 px-4 py-3 rounded-xl font-semibold text-sm whitespace-nowrap w-full transition text-slate-400 hover:text-white hover:bg-slate-900">
+                <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                Asisten Simulasi Waktu
+            </button>
+        </nav>
+
+        <!-- KONTEN UTAMA (KANAN) -->
+        <main class="lg:col-span-9 space-y-6">
+
+            <!-- TAB 1: RINGKASAN & METRIK -->
+            <section id="tab-dashboard" class="tab-content space-y-6">
+                <!-- Hero Banner Card -->
+                <div class="relative overflow-hidden bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 border border-slate-800 rounded-3xl p-6 sm:p-8 shadow-2xl">
+                    <div class="absolute top-0 right-0 p-8 opacity-5">
+                        <svg class="h-40 w-40 text-indigo-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+                        </svg>
+                    </div>
+                    <div class="relative max-w-xl space-y-4">
+                        <div class="inline-flex items-center gap-2 bg-indigo-500/10 border border-indigo-500/20 px-3 py-1 rounded-full text-xs text-indigo-300 font-bold">
+                            <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z" />
+                            </svg>
+                            SKENARIO SELEKSI TINGKAT TINGGI
+                        </div>
+                        <h2 class="text-3xl font-extrabold text-white leading-tight">
+                            Presentasi Sukses Strategi Dokumen Hybrid Meeting
+                        </h2>
+                        <p class="text-slate-300 text-sm leading-relaxed">
+                            Aplikasi ini dirancang untuk mempermudah Anda menjelaskan perbedaan fundamental penyusunan berkas administrasi rapat biasa vs. *hybrid meeting* profesional di depan dewan juri/penguji seleksi.
+                        </p>
+                        <div class="flex flex-wrap gap-4 pt-2">
+                            <button onclick="switchTab('dokumen')" class="bg-indigo-600 hover:bg-indigo-500 text-white px-5 py-2.5 rounded-xl font-semibold text-xs flex items-center gap-2 shadow-lg shadow-indigo-600/25 transition">
+                                Buka Dokumen Generator 
+                                <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                                </svg>
+                            </button>
+                            <button onclick="switchTab('skenario')" class="bg-slate-800 hover:bg-slate-700 text-slate-200 px-5 py-2.5 rounded-xl font-semibold text-xs transition">
+                                Pelajari Skenario Kasus
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Core Philosophy Stat Cards -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <div class="bg-slate-900 border border-slate-800 p-5 rounded-2xl flex items-start gap-4 shadow-sm">
+                        <div class="p-3 bg-indigo-500/10 text-indigo-400 rounded-xl">
+                            <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                            </svg>
+                        </div>
+                        <div>
+                            <h4 class="text-sm font-semibold text-slate-300">Skema Penilaian Utama</h4>
+                            <p class="text-2xl font-bold text-white mt-1">60% Kelengkapan</p>
+                            <p class="text-xs text-slate-400 mt-1">Detail teknis & contingency plan dinilai tinggi oleh juri.</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-slate-900 border border-slate-800 p-5 rounded-2xl flex items-start gap-4 shadow-sm">
+                        <div class="p-3 bg-emerald-500/10 text-emerald-400 rounded-xl">
+                            <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
+                            </svg>
+                        </div>
+                        <div>
+                            <h4 class="text-sm font-semibold text-slate-300">Format Wajib</h4>
+                            <p class="text-2xl font-bold text-white mt-1">5 Berkas Utama</p>
+                            <p class="text-xs text-slate-400 mt-1">Undangan, Agenda, Absen, Checklist, & Rencana Kerja.</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-slate-900 border border-slate-800 p-5 rounded-2xl flex items-start gap-4 shadow-sm">
+                        <div class="p-3 bg-amber-500/10 text-amber-400 rounded-xl">
+                            <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v13m0-13V6a2 2 0 112 2h-2zm0 0V5a2 2 0 10-2 2h2zm0 0h4m-4 0H8m12 0a9 9 0 11-18 0 9 9 0 0118 0z" />
+                            </svg>
+                        </div>
+                        <div>
+                            <h4 class="text-sm font-semibold text-slate-300">Faktor Bonus Tambahan</h4>
+                            <p class="text-2xl font-bold text-white mt-1">3 Berkas Opsional</p>
+                            <p class="text-xs text-slate-400 mt-1">Notulensi, Surat Pinjam Ruangan, & Layout Fisik.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Crucial Differences Section -->
+                <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 space-y-6 shadow-lg">
+                    <div class="flex items-center gap-2">
+                        <svg class="h-5 w-5 text-indigo-400 animate-pulse-slow" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+                        </svg>
+                        <h3 class="font-bold text-lg text-white font-sans">Apa Bedanya Dokumen Hybrid vs Regular?</h3>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="bg-slate-950 p-5 rounded-xl border border-slate-800/60 space-y-3">
+                            <h4 class="text-xs font-bold text-rose-400 uppercase tracking-wider flex items-center gap-1.5">
+                                <span class="w-1.5 h-1.5 rounded-full bg-rose-400"></span> Kesalahan Umum Peserta Lain (Gugur)
+                            </h4>
+                            <ul class="text-xs text-slate-400 space-y-2 list-disc list-inside">
+                                <li>Hanya mencantumkan tempat fisik (misal: Nusantara Tower saja).</li>
+                                <li>Daftar hadir disatukan tanpa memetakan platform online peserta.</li>
+                                <li>Checklist persiapan sangat dangkal (hanya konsumsi dan kertas fisik).</li>
+                                <li>Tidak ada panduan / protokol keaktifan mic & kamera peserta daring.</li>
+                            </ul>
+                        </div>
+
+                        <div class="bg-slate-950 p-5 rounded-xl border border-indigo-500/20 space-y-3">
+                            <h4 class="text-xs font-bold text-emerald-400 uppercase tracking-wider flex items-center gap-1.5">
+                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Keunggulan Strategi Kita (Rekomendasi)
+                            </h4>
+                            <ul class="text-xs text-slate-400 space-y-2 list-disc list-inside">
+                                <li>Mencantumkan link rapat Zoom, webinar ID, sandi, & panduan login cepat.</li>
+                                <li>Daftar hadir dipisah tegas: luring (tanda tangan) vs daring (kolom platform).</li>
+                                <li>Checklist super detail: SDM teknis, Hardware PTZ, Software, & Router Cadangan.</li>
+                                <li>Rancangan matang mencakup tata cara berbicara (Raise Hand & default mute).</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 2: INTERACTIVE DOCUMENT GENERATOR -->
+            <section id="tab-dokumen" class="tab-content hidden space-y-6">
+                <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+                    <div>
+                        <h2 class="text-2xl font-bold text-white">Generator Dokumen Rapat Hybrid</h2>
+                        <p class="text-xs text-slate-400 mt-1">Draf berkas yang otomatis terisi berdasarkan skenario terkompleks PT GTN</p>
+                    </div>
+                    <span class="text-xs bg-indigo-500/10 border border-indigo-500/20 px-3 py-1.5 rounded-full text-indigo-300 font-semibold flex items-center gap-1.5">
+                        <svg class="h-3.5 w-3.5 animate-pulse" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
+                        </svg>
+                        Sesuai Panduan Resmi Penilaian
+                    </span>
+                </div>
+
+                <!-- Document Grid Buttons Selector -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2" id="doc-selector-grid">
+                    <!-- Dinonaktifkan sementara dan dirender melalui Javascript -->
+                </div>
+
+                <!-- Selected Workspace -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 bg-slate-900 border border-slate-800 rounded-2xl p-6 shadow-xl">
+                    <!-- Left Sidebar Metadata -->
+                    <div class="lg:col-span-4 space-y-4">
+                        <div class="bg-slate-950 p-4 rounded-xl border border-slate-800 space-y-3">
+                            <span id="doc-meta-badge" class="px-2.5 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-wide inline-block"></span>
+                            <h3 id="doc-meta-title" class="text-lg font-bold text-white"></h3>
+                            <p id="doc-meta-desc" class="text-xs text-slate-400 leading-relaxed"></p>
+                        </div>
+
+                        <div class="bg-indigo-950/20 p-4 rounded-xl border border-indigo-500/10 space-y-1">
+                            <h4 class="text-xs font-bold text-indigo-300">Strategi Penilaian Juri</h4>
+                            <p id="doc-meta-strategy" class="text-[11px] text-slate-300 leading-relaxed"></p>
+                        </div>
+
+                        <div class="bg-slate-950 p-4 rounded-xl border border-slate-800 space-y-1">
+                            <h4 class="text-xs font-bold text-slate-300 font-sans">Saran Kerapihan & Bobot</h4>
+                            <p id="doc-meta-weight" class="text-[11px] text-slate-400 leading-relaxed"></p>
+                        </div>
+
+                        <button onclick="copyToClipboard()" class="w-full bg-slate-850 hover:bg-slate-800 border border-slate-750 text-slate-200 py-3 rounded-xl text-xs font-bold transition flex items-center justify-center gap-2">
+                            <svg class="h-4 w-4 text-indigo-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3" />
+                            </svg>
+                            Salin Template Berkas
+                        </button>
+                    </div>
+
+                    <!-- Editor Mock Box -->
+                    <div class="lg:col-span-8 flex flex-col">
+                        <div class="flex justify-between items-center bg-slate-950 border border-b-0 border-slate-800 px-4 py-2 rounded-t-xl">
+                            <div class="flex items-center gap-2">
+                                <span class="w-3 h-3 rounded-full bg-red-500"></span>
+                                <span class="w-3 h-3 rounded-full bg-yellow-500"></span>
+                                <span class="w-3 h-3 rounded-full bg-green-500"></span>
+                            </div>
+                            <span id="doc-meta-filename" class="text-[11px] font-mono text-slate-500">dokumen_hybrid.txt</span>
+                        </div>
+                        <textarea id="doc-textarea" readonly class="bg-slate-950/60 border border-slate-800 rounded-b-xl p-4 font-mono text-xs text-slate-300 h-96 focus:outline-none focus:ring-0 leading-relaxed overflow-y-auto custom-scrollbar"></textarea>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 3: SCHEDULE 7 HARI BELAJAR -->
+            <section id="tab-jadwal" class="tab-content hidden space-y-6">
+                <div>
+                    <h2 class="text-2xl font-bold text-white">Rencana Latihan Intensif 7 Hari</h2>
+                    <p class="text-xs text-slate-400 mt-1">Alur pelatihan terstruktur menguasai dokumen wajib & bonus dengan metode timed practice.</p>
+                </div>
+
+                <!-- Days Accordion Container -->
+                <div class="space-y-3" id="days-accordion-container">
+                    <!-- Rendered via JS dynamically with checklist state -->
+                </div>
+            </section>
+
+            <!-- TAB 4: SKENARIO SOLUSI PT GTN -->
+            <section id="tab-skenario" class="tab-content hidden space-y-6">
+                <div>
+                    <h2 class="text-2xl font-bold text-white">Skenario PT Gemilang Teknologi Nusantara</h2>
+                    <p class="text-xs text-slate-400 mt-1">Uji coba implementasi skenario tersulit: lintas kota, pejabat negara, & peserta luar negeri.</p>
+                </div>
+
+                <!-- Skenario Metadata Box -->
+                <div class="bg-slate-900 border border-slate-800 p-6 rounded-2xl space-y-4 shadow-md">
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 border-b border-slate-800 pb-4">
+                        <div>
+                            <span class="text-[10px] text-slate-400 uppercase font-bold tracking-wider">Perusahaan</span>
+                            <p class="text-sm font-bold text-white mt-0.5">PT Gemilang Teknologi Nusantara</p>
+                            <p class="text-[11px] text-indigo-400 font-semibold">IT Consulting & Solusi Digital</p>
+                        </div>
+                        <div>
+                            <span class="text-[10px] text-slate-400 uppercase font-bold tracking-wider">Waktu & Tempat</span>
+                            <p class="text-sm font-bold text-white mt-0.5">Selasa, 18 November 2025, 09.00 - 12.30 WIB</p>
+                            <p class="text-[11px] text-slate-400">Ruang Rapat Semeru, Nusantara Tower Lt.7</p>
+                        </div>
+                        <div>
+                            <span class="text-[10px] text-slate-400 uppercase font-bold tracking-wider">Pimpinan Rapat</span>
+                            <p class="text-sm font-bold text-white mt-0.5">Ir. Bagas Kurniawan, M.T.</p>
+                            <p class="text-[11px] text-slate-400">Direktur Utama</p>
+                        </div>
+                    </div>
+
+                    <div class="space-y-2">
+                        <h4 class="text-xs font-bold text-amber-400 uppercase tracking-wider flex items-center gap-1.5">
+                            <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+                            </svg>
+                            Konteks Bahasan Darurat (SIM Kalsel & NTB)
+                        </h4>
+                        <p class="text-xs text-slate-300 leading-relaxed bg-slate-950 p-3 rounded-xl border border-slate-800">
+                            Evaluasi keterlambatan proyek Sistem Informasi Manajemen (SIM) Provinsi Kalimantan Selatan (telat 3 minggu) yang harus segera dicarikan solusinya, sekaligus kick-off proyek SIM Provinsi NTB yang baru saja dimenangkan.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Crucial Challenges -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div class="bg-slate-900 border border-slate-800 p-4 rounded-xl space-y-2 shadow-sm">
+                        <div class="flex items-center gap-2 text-indigo-400">
+                            <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                            </svg>
+                            <h4 class="text-xs font-bold uppercase tracking-wider">Zona Waktu Malaysia</h4>
+                        </div>
+                        <p class="text-[11px] text-slate-400 leading-relaxed">
+                            Sarah Lee berada di Kuala Lumpur (MYT = WIB +1). Surat undangan & agenda wajib mencantumkan dua format penulisan waktu (09.00 WIB / 10.00 MYT).
+                        </p>
+                    </div>
+
+                    <div class="bg-slate-900 border border-slate-800 p-4 rounded-xl space-y-2 shadow-sm">
+                        <div class="flex items-center gap-2 text-indigo-400">
+                            <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z" />
+                            </svg>
+                            <h4 class="text-xs font-bold uppercase tracking-wider">Protokol Peserta Mobile</h4>
+                        </div>
+                        <p class="text-[11px] text-slate-400 leading-relaxed">
+                            Putu Wijaya bergabung dari Denpasar via smartphone. Rancangan hybrid wajib mewajibkan landscape screen, wifi stabil, & dilarang berpindah tempat saat rapat.
+                        </p>
+                    </div>
+
+                    <div class="bg-slate-900 border border-slate-800 p-4 rounded-xl space-y-2 shadow-sm">
+                        <div class="flex items-center gap-2 text-indigo-400">
+                            <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                            </svg>
+                            <h4 class="text-xs font-bold uppercase tracking-wider">Klien Pejabat Negara</h4>
+                        </div>
+                        <p class="text-[11px] text-slate-400 leading-relaxed">
+                            Kadis Kominfo Kalsel & NTB adalah pejabat penting. Surat menyurat harus dikemas sangat formal, sapaan wajib tertulis lengkap beserta gelar kesarjanaan yang sah.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- 14 Participants Grid -->
+                <div class="space-y-4">
+                    <h3 class="font-bold text-lg text-white">Visualisasi Distribusi 14 Peserta</h3>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <!-- Luring Box -->
+                        <div class="bg-slate-900/60 border border-slate-800 rounded-2xl p-5 space-y-3 shadow-md">
+                            <h4 class="text-sm font-bold text-white flex justify-between items-center">
+                                <span>Peserta Luring (Jakarta)</span>
+                                <span class="bg-slate-950 text-xs text-slate-400 px-2.5 py-0.5 rounded-full border border-slate-800 font-mono">8 Orang</span>
+                            </h4>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2" id="luring-participants-grid">
+                                <!-- Rendered via JS -->
+                            </div>
+                        </div>
+
+                        <!-- Daring Box -->
+                        <div class="bg-slate-900/60 border border-slate-800 rounded-2xl p-5 space-y-3 shadow-md">
+                            <h4 class="text-sm font-bold text-white flex justify-between items-center">
+                                <span>Peserta Daring (Remote)</span>
+                                <span class="bg-slate-950 text-xs text-slate-400 px-2.5 py-0.5 rounded-full border border-slate-800 font-mono">7 Orang</span>
+                            </h4>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2" id="daring-participants-grid">
+                                <!-- Rendered via JS -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Interactive SVG Room Layout -->
+                <div class="space-y-4">
+                    <h3 class="font-bold text-lg text-white">Visual Layout Fisik Ruang Semeru (SVG Interaktif)</h3>
+                    
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 bg-slate-900 border border-slate-800 rounded-2xl p-6 shadow-xl">
+                        
+                        <!-- SVG View Box -->
+                        <div class="lg:col-span-8 flex justify-center bg-slate-950 rounded-xl p-4 border border-slate-850">
+                            <svg viewBox="0 0 600 400" class="w-full max-w-lg h-auto" id="interactive-room-svg">
+                                <!-- Room Wall -->
+                                <rect x="10" y="10" width="580" height="380" rx="10" fill="none" stroke="#334155" stroke-width="4" />
+                                
+                                <!-- Projector Screen -->
+                                <rect x="150" y="15" width="300" height="15" fill="#f8fafc" rx="2" />
+                                <text x="300" y="27" fill="#0f172a" font-size="10" font-weight="bold" text-anchor="middle">LAYAR PROYEKTOR UTAMA</text>
+                                
+                                <!-- Camera PTZ Area Highlight -->
+                                <polygon id="camera-range" points="300,50 15,350 585,350" fill="rgba(99, 102, 241, 0.08)" stroke="rgba(99, 102, 241, 0.3)" stroke-width="1" stroke-dasharray="3" class="transition-all" />
+
+                                <!-- Mic Audio Area Highlight (Hidden by default unless selected) -->
+                                <circle id="audio-range-1" cx="240" cy="205" r="90" fill="rgba(16, 185, 129, 0.05)" stroke="rgba(16, 185, 129, 0.15)" stroke-width="1" stroke-dasharray="2" class="opacity-0 transition-opacity" />
+                                <circle id="audio-range-2" cx="360" cy="205" r="90" fill="rgba(16, 185, 129, 0.05)" stroke="rgba(16, 185, 129, 0.15)" stroke-width="1" stroke-dasharray="2" class="opacity-0 transition-opacity" />
+
+                                <!-- Camera PTZ Trigger Node -->
+                                <circle id="node-camera" cx="300" cy="50" r="14" fill="#6366f1" stroke="#4f46e5" stroke-width="2" class="cursor-pointer hover:scale-105 transition-transform" onclick="selectLayoutElement('camera')" />
+                                <text x="300" y="54" fill="#ffffff" font-size="8" font-weight="bold" text-anchor="middle" class="cursor-pointer select-none" onclick="selectLayoutElement('camera')">CAM</text>
+                                
+                                <!-- Main Conference Table -->
+                                <rect x="180" y="140" width="240" height="130" rx="30" fill="#1e293b" stroke="#475569" stroke-width="2" />
+                                <text x="300" y="210" fill="#94a3b8" font-size="12" font-weight="bold" text-anchor="middle" class="select-none">MEJA RAPAT UTAMA</text>
+
+                                <!-- Microphones Omnidirectional -->
+                                <circle id="node-audio-1" cx="240" cy="205" r="8" fill="#1e293b" stroke="#10b981" stroke-width="1.5" class="cursor-pointer hover:scale-110 transition-transform animate-pulse" onclick="selectLayoutElement('audio')" />
+                                <circle id="node-audio-2" cx="360" cy="205" r="8" fill="#1e293b" stroke="#10b981" stroke-width="1.5" class="cursor-pointer hover:scale-110 transition-transform animate-pulse" onclick="selectLayoutElement('audio')" />
+
+                                <!-- Dirut / Bagas K Chair -->
+                                <rect x="270" y="280" width="60" height="25" rx="5" fill="#f59e0b" stroke="#d97706" stroke-width="2" />
+                                <text x="300" y="296" fill="#000000" font-size="9" font-weight="bold" text-anchor="middle" class="select-none">DIRUT / BAGAS</text>
+
+                                <!-- Speakers -->
+                                <rect x="100" y="15" width="25" height="15" fill="#3b82f6" rx="2" />
+                                <rect x="475" y="15" width="25" height="15" fill="#3b82f6" rx="2" />
+
+                                <!-- Operator Table (Nadia) -->
+                                <rect id="node-operator" x="30" y="290" width="80" height="40" rx="4" fill="#1e293b" stroke="#db2777" stroke-width="2" class="cursor-pointer hover:scale-102 transition-transform" onclick="selectLayoutElement('operator')" />
+                                <text x="70" y="314" fill="#ffffff" font-size="8" font-weight="bold" text-anchor="middle" class="cursor-pointer select-none" onclick="selectLayoutElement('operator')">HOST OPERATOR</text>
+                            </svg>
+                        </div>
+
+                        <!-- Side Selector Description -->
+                        <div class="lg:col-span-4 space-y-3">
+                            <h4 class="text-xs font-bold text-slate-300 uppercase tracking-wider">Klik Elemen Layout untuk Detail:</h4>
+                            
+                            <button id="btn-layout-camera" onclick="selectLayoutElement('camera')" class="w-full text-left p-3.5 rounded-xl border border-indigo-500 bg-indigo-500/10 transition">
+                                <div class="flex items-center gap-2 text-indigo-400 font-bold text-xs">
+                                    <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                                    </svg>
+                                    Kamera PTZ (Wide-Angle)
+                                </div>
+                                <p class="text-[10px] text-slate-400 mt-1 leading-relaxed">
+                                    Dipasang di depan menghadap meja utama dengan sudut tangkap minimal 120° sehingga 8 peserta luring terpantau jelas oleh audiens Zoom tanpa blind spot.
+                                </p>
+                            </button>
+
+                            <button id="btn-layout-audio" onclick="selectLayoutElement('audio')" class="w-full text-left p-3.5 rounded-xl border border-slate-800 bg-slate-950 transition">
+                                <div class="flex items-center gap-2 text-emerald-400 font-bold text-xs">
+                                    <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z" />
+                                    </svg>
+                                    Cascade Omni Microphones
+                                </div>
+                                <p class="text-[10px] text-slate-400 mt-1 leading-relaxed">
+                                    Dua unit mikrofon diletakkan di tengah meja rapat dengan fitur penahan gema (echo cancellation) agar suara jernih hingga ke luar pulau.
+                                </p>
+                            </button>
+
+                            <button id="btn-layout-operator" onclick="selectLayoutElement('operator')" class="w-full text-left p-3.5 rounded-xl border border-slate-800 bg-slate-950 transition">
+                                <div class="flex items-center gap-2 text-pink-400 font-bold text-xs">
+                                    <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                                    </svg>
+                                    Meja Operator (Nadia)
+                                </div>
+                                <p class="text-[10px] text-slate-400 mt-1 leading-relaxed">
+                                    Terletak di bagian belakang ruangan dekat sambungan listrik utama dan kabel LAN internet dedicated untuk kontrol kelancaran platform daring.
+                                </p>
+                            </button>
+                        </div>
+
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 5: TIMER SIMULASI BELAJAR -->
+            <section id="tab-timer" class="tab-content hidden space-y-6">
+                <div>
+                    <h2 class="text-2xl font-bold text-white">Asisten Simulasi Waktu Latihan</h2>
+                    <p class="text-xs text-slate-400 mt-1">Latih kecepatan mengetik dan merancang berkas dengan timer interaktif terstandarisasi kompetisi asli.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-8">
+                    
+                    <!-- Timer Display Console -->
+                    <div class="md:col-span-8 bg-slate-900 border border-slate-800 p-6 rounded-2xl flex flex-col justify-center items-center text-center space-y-6 shadow-xl">
+                      
+                        <!-- Mode Badges -->
+                        <div class="flex flex-wrap justify-center gap-2">
+                            <button id="timer-badge-wajib" onclick="setTimerType('wajib')" class="px-3.5 py-2 rounded-full text-[10px] font-bold uppercase transition bg-indigo-600 text-white">
+                                5 Dokumen Wajib (80m)
+                            </button>
+                            <button id="timer-badge-simulasi1" onclick="setTimerType('simulasi1')" class="px-3.5 py-2 rounded-full text-[10px] font-bold uppercase transition bg-slate-950 text-slate-400 border border-slate-800 hover:text-slate-200">
+                                Penyisihan 5 Wajib (75m)
+                            </button>
+                            <button id="timer-badge-simulasi2" onclick="setTimerType('simulasi2')" class="px-3.5 py-2 rounded-full text-[10px] font-bold uppercase transition bg-slate-950 text-slate-400 border border-slate-800 hover:text-slate-200">
+                                Babak Lengkap 8 Berkas (110m)
+                            </button>
+                        </div>
+
+                        <!-- Main Giant Clock -->
+                        <div class="space-y-2">
+                            <div id="countdown-display" class="text-6xl sm:text-7xl font-mono font-extrabold text-white tracking-widest bg-slate-950/80 px-8 py-4 rounded-3xl border border-slate-800 shadow-inner">
+                                80:00
+                            </div>
+                            <p class="text-xs text-indigo-400 font-semibold uppercase tracking-widest">Waktu Tersisa Latihan</p>
+                        </div>
+
+                        <!-- Playback Controls -->
+                        <div class="flex gap-4">
+                            <button id="timer-ctrl-btn" onclick="toggleTimer()" class="px-6 py-3 rounded-xl font-bold text-xs flex items-center gap-2 shadow-lg bg-indigo-600 hover:bg-indigo-500 shadow-indigo-600/10 text-white transition">
+                                <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                </svg>
+                                Mulai Simulasi
+                            </button>
+
+                            <button onclick="resetTimer()" class="bg-slate-800 hover:bg-slate-750 text-slate-300 px-6 py-3 rounded-xl font-bold text-xs flex items-center gap-2 transition">
+                                <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 1121.21 15H9m3 0l-3-3m0 0l3-3" />
+                                </svg>
+                                Reset Waktu
+                            </button>
+                        </div>
+
+                    </div>
+
+                    <!-- Study Strategy Panel -->
+                    <div class="md:col-span-4 bg-slate-900 border border-slate-800 p-6 rounded-2xl space-y-4 shadow-md">
+                        <h3 class="font-bold text-sm text-white uppercase tracking-wider">Rencana Alokasi Waktu (Rekomendasi)</h3>
+                        
+                        <div class="space-y-3">
+                            <div class="flex justify-between items-center bg-slate-950 p-3 rounded-xl border border-slate-850">
+                                <div>
+                                    <div class="text-xs font-bold text-slate-300">Sesi Analisis</div>
+                                    <div class="text-[10px] text-slate-500">Membaca detail skenario</div>
+                                </div>
+                                <span class="text-xs bg-slate-900 px-2.5 py-1 rounded text-indigo-400 font-bold">5 Menit</span>
+                            </div>
+
+                            <div class="flex justify-between items-center bg-slate-950 p-3 rounded-xl border border-slate-850">
+                                <div>
+                                    <div class="text-xs font-bold text-slate-300">Berkas Wajib</div>
+                                    <div class="text-[10px] text-slate-500">Mengerjakan 5 berkas utama</div>
+                                </div>
+                                <span class="text-xs bg-slate-900 px-2.5 py-1 rounded text-indigo-400 font-bold">60 Menit</span>
+                            </div>
+
+                            <div class="flex justify-between items-center bg-slate-950 p-3 rounded-xl border border-slate-850">
+                                <div>
+                                    <div class="text-xs font-bold text-slate-300">Akurasi Konsistensi</div>
+                                    <div class="text-[10px] text-slate-500">Pengecekan nama & tanggal</div>
+                                </div>
+                                <span class="text-xs bg-slate-900 px-2.5 py-1 rounded text-indigo-400 font-bold">10 Menit</span>
+                            </div>
+
+                            <div class="flex justify-between items-center bg-slate-950 p-3 rounded-xl border border-slate-850">
+                                <div>
+                                    <div class="text-xs font-bold text-slate-300">Kerapihan Tampilan</div>
+                                    <div class="text-[10px] text-slate-500">Finishing tabel & spasi</div>
+                                </div>
+                                <span class="text-xs bg-slate-900 px-2.5 py-1 rounded text-indigo-400 font-bold">5 Menit</span>
+                            </div>
+                        </div>
+
+                        <div class="bg-indigo-950/20 p-3 rounded-xl border border-indigo-500/10 text-[11px] text-slate-300 leading-relaxed">
+                            <span class="font-bold text-indigo-300">Petunjuk Strategis:</span> Pastikan 5 berkas utama diselesaikan dengan format sempurna sebelum meluangkan waktu mengejar berkas bonus.
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- NOTIFICATION POPUP (Toast pengganti alert) -->
+    <div id="toast-notif" class="fixed bottom-6 right-6 bg-slate-900 border border-indigo-500 text-slate-200 px-4 py-3 rounded-xl shadow-2xl flex items-center gap-3 transform translate-y-20 opacity-0 transition-all duration-300 z-50">
+        <span class="p-1.5 bg-indigo-500/10 text-indigo-400 rounded-lg">
+            <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+            </svg>
+        </span>
+        <span id="toast-text" class="text-xs font-semibold">Teks disalin ke papan klip!</span>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="border-t border-slate-900 bg-slate-950/60 py-6 text-center text-xs text-slate-500 w-full mt-auto">
+        <div class="flex justify-center items-center gap-1.5 mb-2">
+            <span>Didesain dengan perhatian penuh untuk kesuksesan seleksi</span>
+            <svg class="h-3 w-3 text-rose-500 fill-rose-500" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z" clip-rule="evenodd" />
+            </svg>
+        </div>
+        <p>&copy; 2026 PT Gemilang Teknologi Nusantara. Hak Cipta Dilindungi Undang-Undang.</p>
+    </footer>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        // Tab State
+        let activeTab = 'dashboard';
+
+        // 8 Dokumen Data
+        const dokumenList = [
+            {
+                id: 1,
+                tipe: "Wajib",
+                nama: "Surat Undangan Rapat",
+                deskripsi: "Surat dinas resmi berstandar nasional ditujukan kepada seluruh peserta luring dan daring (lintas negara).",
+                bobot: "60% Kelengkapan & Protokol Hybrid",
+                strategi: "Tuliskan link meeting & password yang jelas, cantumkan instruksi login 3 langkah, lampirkan Agenda, serta sesuaikan zona waktu internasional (WIB dan MYT/WITA).",
+                template: `
+[KOP SURAT PERUSAHAAN]
+PT GEMILANG TEKNOLOGI NUSANTARA
+Nusantara Tower Lt. 7, Jakarta Selatan | Telp: 021-9988223 | www.gemilangteknologi.co.id
+--------------------------------------------------------------------------------------------------------
+
+Nomor  : 001/DIV-IT/XI/2025                                             11 November 2025
+Lamp.  : 1 (Satu) Berkas Agenda Rapat
+Hal    : Undangan Rapat Koordinasi Hybrid Mendesak
+
+Yth. Seluruh Jajaran Direksi, Tim Pengembang, 
+dan Mitra Stakeholder Pemerintah Daerah (Daftar Terlampir)
+di Tempat
+
+Dengan hormat,
+Sehubungan dengan diperlukannya evaluasi kritis terhadap jalannya proyek digitalisasi daerah, kami mengundang Bapak/Ibu untuk menghadiri Rapat Koordinasi Hybrid yang akan diselenggarakan pada:
+
+Hari/Tanggal : Selasa, 18 November 2025
+Waktu        : 09.00 - 12.30 WIB / 10.00 - 13.30 MYT & WITA
+Tempat Fisik : Ruang Rapat Semeru, Nusantara Tower Lt. 7 - Jakarta Selatan
+Akses Daring : Zoom Webinar Platform
+               Link: https://zoom.us/j/9876543210?pwd=SIM_GEMILANG2025
+               Webinar ID: 987 654 3210 | Passcode: SIM9988
+
+Petunjuk Bergabung (Daring):
+1. Unduh/buka aplikasi Zoom minimal 15 menit sebelum acara dimulai.
+2. Masukkan ID Webinar beserta Sandi, ubah nama format: [Nama] - [Instansi/Lokasi].
+3. Pastikan kamera menyala secara default dan mikrofon di-mute saat masuk ruang rapat.
+
+Meningkatnya pentingnya agenda pembahasan mengenai penyelamatan Proyek SIM Kalsel dan kick-off Proyek SIM NTB, kehadiran Bapak/Ibu sangat diharapkan.
+
+Hormat kami,
+PT Gemilang Teknologi Nusantara
+
+[Tanda Tangan]
+
+Ir. Bagas Kurniawan, M.T.
+Direktur Utama
+`
+            },
+            {
+                id: 2,
+                tipe: "Wajib",
+                nama: "Agenda Rapat",
+                deskripsi: "Susunan acara detail bermenit presisi yang mengakomodasi pengecekan hybrid di awal sesi.",
+                bobot: "60% Detail Operasional Sesi",
+                strategi: "Berikan slot khusus 20 menit di awal untuk konektivitas & penyamaan persepsi peserta online sebelum masuk ke inti pembahasan kritis.",
+                template: `
+AGENDA RAPAT KOORDINASI HYBRID
+EVALUASI SIM KALSEL & KICK-OFF SIM NTB
+Selasa, 18 November 2025 | Ruang Semeru & Zoom Webinar
+
+Pimpinan Rapat: Ir. Bagas Kurniawan, M.T. (Dirut)
+Notulis: Siti Nurhaliza, S.E.
+
++-----+-------------+----------------------------------------------+--------------------+------------+
+| No  | Waktu (WIB) | Pokok Bahasan / Sesi                         | Penanggung Jawab   | Durasi     |
++-----+-------------+----------------------------------------------+--------------------+------------+
+| 1   | 09.00-09.20 | Pembukaan, doa, pengecekan koneksi & audio   | Pimpinan + Host    | 20 Menit   |
+|     |             | serta perkenalan peserta hybrid              | (Nadia Permata)    |            |
++-----+-------------+----------------------------------------------+--------------------+------------+
+| 2   | 09.20-09.50 | Presentasi Evaluasi Progres Proyek SIM Kalsel| Rizky Aditya P.    | 30 Menit   |
+|     |             | (Keterlambatan 3 Minggu)                     | (PM Kalsel)        |            |
++-----+-------------+----------------------------------------------+--------------------+------------+
+| 3   | 09.50-10.25 | Diskusi kendala, akar masalah, & respon      | Seluruh Peserta    | 35 Menit   |
+|     |             | Dinas Kominfotik Kalsel (Balikpapan)         | (Luring & Daring)  |            |
++-----+-------------+----------------------------------------------+--------------------+------------+
+| 4   | 10.25-10.50 | Penetapan rencana aksi percepatan sanksi     | Ir. Bagas K. / Dirut| 25 Menit   |
+|     |             | denda & target kejar proyek Kalsel           |                    |            |
++-----+-------------+----------------------------------------------+--------------------+------------+
+| 5   | 10.50-11.20 | Kick-off SIM NTB: Ruang Lingkup & Timeline   | Fajar Santoso      | 30 Menit   |
++-----+-------------+----------------------------------------------+--------------------+------------+
+| 6   | 11.20-11.50 | Koordinasi Alokasi Tim & Resource Proyek NTB | Drs. Hendra Wijaya | 30 Menit   |
++-----+-------------+----------------------------------------------+--------------------+------------+
+| 7   | 11.50-12.10 | Penetapan Jadwal Rutin Bulanan Kedua Proyek  | Pimpinan Rapat     | 20 Menit   |
++-----+-------------+----------------------------------------------+--------------------+------------+
+| 8   | 12.10-12.30 | Penutupan, Pembacaan Berita Acara & Foto     | Notulis + Pimpinan | 20 Menit   |
++-----+-------------+----------------------------------------------+--------------------+------------+
+`
+            },
+            {
+                id: 3,
+                tipe: "Wajib",
+                nama: "Template Daftar Hadir",
+                deskripsi: "Daftar kehadiran dengan pembagian visual yang sangat kontras antara luring (Jakarta) dan daring (lintas daerah).",
+                bobot: "Format Bersih & Pembagian Jelas",
+                strategi: "Sediakan kolom platform & sinyal/status bagi peserta daring, lalu berikan kesimpulan kalkulasi rekapitulasi di bagian bawah halaman.",
+                template: `
+DAFTAR HADIR RAPAT KOORDINASI HYBRID
+PT GEMILANG TEKNOLOGI NUSANTARA - 18 NOVEMBER 2025
+
+BAGIAN A: PESERTA LURING (RUANG SEMERU, JAKARTA)
++----+----------------------------------+-----------------------+---------------------+
+| No | Nama Lengkap                     | Jabatan / Instansi    | Tanda Tangan        |
++----+----------------------------------+-----------------------+---------------------+
+| 1  | Ir. Bagas Kurniawan, M.T.        | Direktur Utama        | 1. [Ttd]            |
+| 2  | Drs. Hendra Wijaya, M.M.         | Direktur Operasional  |          2. [Ttd]   |
+| 3  | Anita Kusuma, S.E., M.Ak.        | Kadiv Keuangan        | 3. [Ttd]            |
+| 4  | Rizky Aditya Pratama, S.Kom, M.T | PM SIM Kalsel         |          4. [Ttd]   |
+| 5  | Dewi Rahmawati, S.T.             | Lead Dev Tim A        | 5. [Ttd]            |
+| 6  | Fajar Santoso, S.Sos.            | Manajer Hubungan Klien|          6. [Ttd]   |
+| 7  | Nadia Permata, A.Md.             | Operator / Zoom Host  | 7. [Ttd]            |
+| 8  | Siti Nurhaliza, S.E.             | Notulis               |          8. [Ttd]   |
++----+----------------------------------+-----------------------+---------------------+
+
+BAGIAN B: PESERTA DARING (ZOOM WEBINAR)
++----+----------------------------------+-----------------------+------------------+---------+
+| No | Nama Lengkap                     | Jabatan / Instansi    | Lokasi           | Status  |
++----+----------------------------------+-----------------------+------------------+---------+
+| 9  | Budi Hartono, S.T., M.T.         | Kadis Kominfo Kalsel  | Balikpapan       | Online  |
+| 10 | Ahmad Yusuf, S.Kom.              | Koortek Kominfo Kalsel| Balikpapan       | Online  |
+| 11 | H. Muhammad Amin, S.H., M.H.     | Kadis Kominfo NTB     | Mataram          | Online  |
+| 12 | Rini Ekawati, S.Sos.             | Sekdinas Kominfo NTB  | Mataram          | Online  |
+| 13 | Teguh Pradipto, S.T.             | Sub-kontraktor IT     | Surabaya         | Online  |
+| 14 | Sarah Lee, M.B.A.                | Konsultan PMO         | Kuala Lumpur     | Online  |
+| 15 | Putu Wijaya, S.Kom.              | QA Lead Tim B         | Denpasar (Mobile)| Online  |
++----+----------------------------------+-----------------------+------------------+---------+
+
+REKAPITULASI KEHADIRAN:
+Total Peserta Luring Hadir : 8 Orang
+Total Peserta Daring Hadir : 7 Orang
+GRAND TOTAL KEHADIRAN      : 15 Orang (100% Kehadiran)
+
+Notulis Rapat: Siti Nurhaliza, S.E. [Tanda Tangan]
+`
+            },
+            {
+                id: 4,
+                tipe: "Wajib",
+                nama: "Checklist Persiapan Rapat",
+                deskripsi: "Daftar periksa 4 pilar wajib untuk menjamin kelancaran sistem hybrid tanpa kendala teknis.",
+                bobot: "Kedetilan & Contingency Backup Plan",
+                strategi: "Tuliskan minimal 20 item detail, pisahkan per kategori (SDM, Alat, Sistem, Logistik), dan pastikan ada backup plan seperti koneksi cadangan seluler.",
+                template: `
+CHECKLIST PERSIAPAN RAPAT HYBRID (PT GTN)
+Target Penyelesaian: H-1 Sebelum Acara
+
+KATEGORI 1: SUMBER DAYA MANUSIA (SDM)
+[V] Pimpinan Rapat (Ir. Bagas Kurniawan) - Siap materi evaluasi & kick-off
+[V] Operator Utama / Zoom Host (Nadia Permata) - Siap kelola breakout, mic, & share-screen
+[V] Notulis (Siti Nurhaliza) - Siap dengan draf notulen terstruktur
+[V] Co-Host Pendukung - Siap bantu admit, verifikasi nama Pemda, & pantau chatbox
+
+KATEGORI 2: PERALATAN TEKNIS (HARDWARE)
+[V] Laptop Presentasi Utama & Laptop Operator (Spek min. Core i5, RAM 8GB)
+[V] Kamera Web PTZ (Pan-Tilt-Zoom) Wide Angle 120° - Untuk capture seluruh ruang luring
+[V] Microphone Omnidirectional Cascade (2 Unit) - Untuk tangkap audio meja rapat luring
+[V] Speaker Aktif Ruangan - Terintegrasi dengan output audio Zoom peserta daring
+[V] Proyektor & Layar Lebar (Screen) - Terkalibrasi agar terlihat jelas oleh audiens fisik
+
+KATEGORI 3: PLATFORM ONLINE (SOFTWARE)
+[V] Akun Zoom Webinar Premium (Kapasitas up to 100 peserta, bebas durasi limit)
+[V] Link Webinar, Passcode, Waiting Room aktif untuk filter keamanan
+[V] Setting Virtual Background Resmi PT Gemilang & Co-Host permissions
+[V] Sistem Cloud Recording (Penyimpanan rekaman cadangan otomatis)
+
+KATEGORI 4: LOGISTIK & CADANGAN (BACKUP PLAN)
+[V] Koneksi Internet ISP Utama Fiber 50 Mbps (Dedicated)
+[V] Backup Router Seluler 4G/5G Unlimited (Untuk antisipasi ISP Utama Down)
+[V] Dokumen Hardcopy Materi Rapat (Untuk 8 orang peserta luring)
+[V] Konsumsi & Snack Box steril di Ruang Semeru
+`
+            },
+            {
+                id: 5,
+                tipe: "Wajib",
+                nama: "Rancangan Hybrid Meeting",
+                deskripsi: "Rencana operasional end-to-end yang menjembatani aturan teknis peserta online & timeline persiapan matang.",
+                bobot: "Dokumen Penentu Pembeda Skor",
+                strategi: "Dokumen ini bernilai paling tinggi. Jabarkan detail tindakan dari H-7, tata cara berbicara daring (Raise Hand), serta mitigasi jika peserta asing kehilangan koneksi.",
+                template: `
+RANCANGAN PROTOKOL OPERASIONAL HYBRID MEETING
+PT GEMILANG TEKNOLOGI NUSANTARA - PROYEK SIM DAERAH
+
+1. PEMILIHAN PLATFORM UTAMA & CADANGAN
+   - Utama: Zoom Webinar Premium (Alasan: Latensi rendah, lisensi stabil, pengaturan webinar filter background optimal, mudah bagi Pemda).
+   - Cadangan: Microsoft Teams (Telah disiapkan link alternatif jika Zoom global mengalami down).
+
+2. TIMELINE PELAKSANAAN INTEGRAL
+   - H-7: Pengiriman Surat Undangan Resmi lengkap dengan lampiran agenda & link Zoom ke Pemda Kalsel & NTB serta PMO Malaysia.
+   - H-3: Konfirmasi kehadiran peserta & penyamaan dokumen materi digital (PDF).
+   - H-1: Gladi Bersih Teknis. Operator menguji audio feedback di Ruang Semeru, penempatan kamera, dan koneksi remote peserta Denpasar & KL.
+   - Hari H (08.30 WIB): Room Zoom dibuka. Operator luring menyetel virtual background. Peserta daring melakukan check-audio satu-persatu.
+   - Hari H (09.00 WIB): Pembukaan resmi, pengetukan palu rapat dimulai.
+   - Pasca Rapat (H+1): Distribusi Berita Acara Rapat, Daftar Hadir tervalidasi, dan Notulensi Hasil Keputusan.
+
+3. PROTOKOL TEKNIS PESERTA DARING (ONLINE RULES)
+   - Aturan Kamera: Peserta daring WAJIB menyalakan video sepanjang rapat berlangsung sebagai bukti integritas kehadiran kerja.
+   - Aturan Audio: Mute default. Unmute hanya dilakukan setelah diizinkan Pimpinan Rapat/Operator saat sesi tanya-jawab.
+   - Sesi Diskusi & Tanya Jawab:
+     * Gunakan fitur 'Raise Hand' di Zoom terlebih dahulu.
+     * Setelah ditunjuk oleh Pimpinan, sebutkan nama dan instansi sebelum mulai berbicara.
+     * Peserta mobile (Bapak Putu) harus menaruh smartphone secara horizontal (landscape) di area dengan sinyal minimal 3 bar.
+
+4. PENANGANAN GANGGUAN TEKNIS (MITIGASI)
+   - Jika koneksi Bapak Kadis Kalsel terputus, Koordinator Teknis Kalsel (Ahmad Yusuf) wajib mewakili sementara.
+   - Jika Sarah Lee (PMO Malaysia) terputus, ia dapat menghubungi Hotline Teknis (0812-3456-7890) untuk panduan join ulang atau via dial-in telepon internasional.
+`
+            },
+            {
+                id: 6,
+                tipe: "Bonus",
+                nama: "Template Notulensi",
+                deskripsi: "Pencatatan hasil rapat terstruktur dengan mencantumkan secara eksplisit interaksi dua kubu peserta.",
+                bobot: "Nilai Tambah Ekstra",
+                strategi: "Catat setiap kontribusi opini dari peserta online (misal: Tanggapan langsung Kadis Kominfo Kalsel via Zoom) secara tertulis di badan notulen.",
+                template: `
+NOTULENSI RAPAT KOORDINASI HYBRID
+PT GEMILANG TEKNOLOGI NUSANTARA
+Hari, Tanggal : Selasa, 18 November 2025
+Waktu        : 09.00 - 12.30 WIB
+Tempat       : Ruang Semeru & Zoom Webinar
+
+Pimpinan     : Ir. Bagas Kurniawan, M.T. (Dirut)
+Notulis      : Siti Nurhaliza, S.E.
+Operator     : Nadia Permata, A.Md.
+
+RINGKASAN JALANNYA RAPAT & KEPUTUSAN PENTING:
+
+1. EVALUASI PROYEK SIM KALSEL (Keterlambatan 3 Minggu):
+   - Pemaparan PM (Rizky Aditya): Masalah utama terletak pada penyesuaian integrasi API dengan sistem server lokal Pemda yang sering down.
+   - Tanggapan Kadis Kominfo Kalsel (Budi Hartono - via Zoom): Pihak dinas bersedia memberikan akses server backup darurat mulai besok agar tim developer bisa mempercepat sinkronisasi data.
+   - KEPUTUSAN: Proyek Kalsel ditargetkan rampung dalam 14 hari kalender ke depan (Maksimal 2 Desember 2025). Jika gagal, sanksi denda 1/1000 per hari berjalan akan diberlakukan sesuai kontrak.
+
+2. KICK-OFF PROYEK SIM NTB (Baru Dimenangkan):
+   - Pemaparan Klien (Kadis Kominfo NTB H. Muhammad Amin - via Zoom): Berharap pengerjaan tidak mengulangi kendala Kalsel. Meminta koordinasi proaktif sejak H+1 kick-off.
+   - PMO Internasional (Sarah Lee - via Zoom Kuala Lumpur): Memberikan rancangan template manajemen risiko standar PMBOK yang harus diadopsi tim NTB untuk mitigasi awal.
+   - KEPUTUSAN: Alokasi tim developer NTB akan dipimpin oleh Putu Wijaya (QA Lead - Denpasar) bekerja sama dengan Lead Dev Tim A (Dewi Rahmawati). Mobilisasi tim dimulai Senin depan.
+
+Ditetapkan di Jakarta, 18 November 2025
+
+[Tanda Tangan]                       [Tanda Tangan]
+
+Siti Nurhaliza, S.E.                 Ir. Bagas Kurniawan, M.T.
+Notulis                              Pimpinan Rapat/Direktur Utama
+`
+            },
+            {
+                id: 7,
+                tipe: "Bonus",
+                nama: "Surat Peminjaman Ruangan",
+                deskripsi: "Dokumen formal peminjaman ruang internal yang menegaskan spesifikasi infrastruktur hybrid.",
+                bobot: "Ketajaman Kebutuhan Teknis",
+                strategi: "Saat meminjam ruangan, sebutkan secara eksplisit spesifikasi khusus hybrid seperti 'koneksi minimal 20 Mbps dedicated' dan 'fasilitas peredam gema'.",
+                template: `
+No. Dok: GTN-GA-044-2025
+Kepada Yth.
+Manajer GA (General Affairs) / Bagian Umum
+PT Gemilang Teknologi Nusantara
+
+FORMULIR PERMOHONAN PEMINJAMAN RUANG RAPAT HYBRID
+
+Nama Pemohon : Siti Nurhaliza, S.E.
+Divisi       : Secretariat & Administrasi
+Tanggal Pengajuan : 12 November 2025
+
+Rincian Peminjaman Ruangan:
+Nama Ruang   : Ruang Rapat Semeru (Lantai 7)
+Hari, Tanggal : Selasa, 18 November 2025
+Waktu Sesi   : 08.00 - 13.00 WIB (Termasuk 1 jam persiapan teknis operator)
+Estimasi Massa: 8 Orang Luring di Ruangan, 7 Orang Daring via Zoom
+
+Kebutuhan Fasilitas Wajib (Hybrid Setup):
+1. Jaringan internet LAN Dedicated stabil, kecepatan minimal 20 Mbps simetris.
+2. Kamera PTZ wide-angle bawaan ruang Semeru dalam kondisi prima.
+3. 2 set microphone meja dengan echo-cancellation terintegrasi.
+4. LCD Proyektor dengan konektor HDMI fungsional.
+5. Papan tulis/Whiteboard beserta spidol hitam & biru.
+
+Dengan menandatangani surat ini, divisi pemohon bertanggung jawab penuh atas kebersihan dan kondisi perangkat elektronik yang dipinjam selama rapat berlangsung.
+
+Disetujui Oleh,                    Diajukan Oleh,
+
+[Tanda Tangan]                     [Tanda Tangan]
+
+(Bagian Umum / GA)                 Siti Nurhaliza, S.E.
+                                   Sekretaris
+`
+            },
+            {
+                id: 8,
+                tipe: "Bonus",
+                nama: "Layout Rapat Luring",
+                deskripsi: "Arsitektur penempatan meja, kamera, dan audio visual di Ruang Semeru agar optimal ditangkap sistem hybrid.",
+                bobot: "Presisi Sudut Pandang Kamera",
+                strategi: "Tunjukkan bahwa Anda paham arah hadap kamera (min. 120 derajat) agar seluruh 8 peserta luring tidak membelakangi kamera saat interaksi daring.",
+                template: `
+DENAH INTERAKTIF RUANG RAPAT SEMERU (SETUP HYBRID MEETING)
++-------------------------------------------------------------+
+|                                                             |
+|                   [ LAYAR PROYEKTOR UTAMA ]                 |
+|                       (Tinggi 2.5 Meter)                    |
+|                                                             |
+|   +-----------------------+     +-----------------------+   |
+|   |                       |     |                       |   |
+|   |  KAMERA PTZ (120°)    |     |  SPEAKER AKTIF        |   |
+|   |  (Menghadap Meja)     |     |  (Kanan-Kiri Layar)   |   |
+|   +-----------------------+     +-----------------------+   |
+|                                                             |
+|            ================ MEJA RAPAT ================     |
+|   [Peserta 1]                                   [Peserta 5] |
+|   [Peserta 2]       * MIC OMNI 1     * MIC OMNI 2 [Peserta 6] |
+|   [Peserta 3]                                   [Peserta 7] |
+|            ========== [DIRUT / BAGAS K.] (Ujung) ======     |
+|                                                             |
+|                                                             |
+|   +-------------------------+                               |
+|   | MEJA OPERATOR (NADIA P) | <--- Dekat stopkontak utama & |
+|   | Laptop Host + Audio Mix |      colokan kabel LAN internet|
+|   +-------------------------+                               |
+|                                                             |
+|  [ Pintu Masuk ]                                            |
++-------------------------------------------------------------+
+
+Catatan Teknis:
+1. Posisi Kamera PTZ digantung tepat di bawah layar proyektor, mengarah ke area duduk seluruh peserta luring.
+2. Jangkauan Mic Omni diletakkan simetris di tengah meja untuk menghindari blind spot suara.
+3. Operator (Nadia) duduk di sudut belakang agar bebas memantau layar fisik dan monitor Zoom tanpa menghalangi pandangan peserta.
+`
+            }
+        ];
+
+        let selectedDocId = 1;
+
+        // 7 Days Agenda
+        const agendaDays = [
+            {
+                day: 1,
+                nama: "Senin: Orientasi Rapat Hybrid & Dokumen Awal",
+                target: "Memahami esensi hybrid vs reguler & menyelesaikan 2 dokumen dasar.",
+                durasi: "Durasi: 2 Jam",
+                tasks: [
+                    "Pelajari konsep dasar platform rapat (Zoom, MS Teams, Meet).",
+                    "Buat Surat Undangan Rapat (Dokumen 1 wajib) berisi link meeting & password.",
+                    "Susun Agenda Rapat (Dokumen 2 wajib) lengkap dengan sesi pengecekan koneksi peserta di awal."
+                ],
+                tips: "Selalu sediakan minimal 15-20 menit di awal agenda untuk melakukan pre-check teknis audio."
+            },
+            {
+                day: 2,
+                nama: "Selasa: Dokumen Template Teknis",
+                target: "Menguasai daftar hadir 2 bagian & checklist super lengkap.",
+                durasi: "Durasi: 2.5 Jam",
+                tasks: [
+                    "Buat Daftar Hadir (Dokumen 3 wajib) terpisah luring & daring secara visual.",
+                    "Susun Checklist Persiapan (Dokumen 4 wajib) mencakup 4 pilar minimal 20 item.",
+                    "Tulis Surat Peminjaman Ruangan (Dokumen 7 bonus) menyertakan spek internet LAN dedicated."
+                ],
+                tips: "Jangan sepelekan checklist. Tuliskan rencana mitigasi cadangan (hotspot seluler jika ISP fiber mati)."
+            },
+            {
+                day: 3,
+                nama: "Rabu: Rancangan Kerja, Notulen & Layout Fisik",
+                target: "Menyusun berkas bernilai tinggi dan tata letak kamera di ruangan.",
+                durasi: "Durasi: 2.5 Jam",
+                tasks: [
+                    "Susun Rancangan Protokol Rapat (Dokumen 5 wajib) memuat alur H-7 hingga hari H.",
+                    "Buat Template Notulen (Dokumen 6 bonus) mencatat kontribusi peserta daring.",
+                    "Gambar layout rapat luring (Dokumen 8 bonus) posisi kamera 120 derajat & mikrofon omni."
+                ],
+                tips: "Rancangan Protokol adalah dokumen pembeda nilai tertinggi. Buat sejelas mungkin."
+            },
+            {
+                day: 4,
+                nama: "Kamis: Paket Latihan Pertama Timed (Waktu Terbatas)",
+                target: "Menyelesaikan 5 dokumen wajib secara simultan dalam 80 menit.",
+                durasi: "Durasi: 2.5 Jam",
+                tasks: [
+                    "Simulasi timed: Selesaikan Undangan, Agenda, Daftar Hadir, Checklist, & Protokol dalam 80 menit.",
+                    "Gunakan timer interaktif di tab sebelah kanan untuk latihan presisi.",
+                    "Identifikasi dokumen apa yang menghabiskan waktu paling lama."
+                ],
+                tips: "Rekomendasi urutan pengerjaan: Undangan -> Agenda -> Daftar Hadir -> Checklist -> Rancangan."
+            },
+            {
+                day: 5,
+                nama: "Jumat: Simulasi Kasus Sedang-Sulit",
+                target: "Uji kelenturan berkas terhadap skenario peserta internasional & mobile.",
+                durasi: "Durasi: 3 Jam",
+                tasks: [
+                    "Simulasi menangani kasus PT Gemilang Teknologi Nusantara.",
+                    "Pastikan surat undangan menyertakan zona waktu Malaysia (MYT).",
+                    "Tuliskan aturan ketat protokol login smartphone untuk Bapak Putu (Denpasar)."
+                ],
+                tips: "Selisih waktu Kuala Lumpur (MYT) adalah WIB + 1 Jam. Selalu tulis kedua penanda waktu di undangan."
+            },
+            {
+                day: 6,
+                nama: "Sabtu: Mock Competition Penyisihan",
+                target: "Simulasi kondisi perlombaan asli sebanyak dua babak berat.",
+                durasi: "Durasi: 4 Jam",
+                tasks: [
+                    "Babak Pagi: 5 Dokumen Wajib menggunakan skenario baru dalam 75 menit.",
+                    "Babak Siang: Lengkap 8 Dokumen (Wajib + Bonus) dalam 110 menit.",
+                    "Lakukan koreksi mandiri bersama mentor menggunakan parameter kelengkapan 60% & kerapihan 40%."
+                ],
+                tips: "Jika waktu sisa kurang dari 15 menit, utamakan kerapihan berkas wajib dibanding mengejar bonus dokumen yang tidak selesai."
+            },
+            {
+                day: 7,
+                nama: "Minggu: Review Ringan & Persiapan Mental",
+                target: "Menenangkan pikiran & menyusun checklist mental kelengkapan dokumen.",
+                durasi: "Durasi: 45 Menit",
+                tasks: [
+                    "Review kembali checklist kritis poin wajib yang tidak boleh terlewat.",
+                    "Latihan santai mengetik draf surat undangan & checklist dalam waktu 15 menit.",
+                    "Istirahat cukup, matikan komputer lebih cepat untuk menjaga stamina besok pagi."
+                ],
+                tips: "Percayai proses 6 hari ke belakang. Hari ini saatnya istirahat agar otak fresh saat ujian."
+            }
+        ];
+
+        let checkedDays = { 1: false, 2: false, 3: false, 4: false, 5: false, 6: false, 7: false };
+
+        // Participants
+        const participantsLuring = [
+            { nama: "Ir. Bagas Kurniawan, M.T.", jabatan: "Direktur Utama" },
+            { nama: "Drs. Hendra Wijaya, M.M.", jabatan: "Direktur Operasional" },
+            { nama: "Anita Kusuma, S.E., M.Ak.", jabatan: "Kepala Divisi Keuangan" },
+            { nama: "Rizky Aditya Pratama, S.Kom., M.T.", jabatan: "Manajer Proyek SIM Kalsel" },
+            { nama: "Dewi Rahmawati, S.T.", jabatan: "Lead Developer Tim A" },
+            { nama: "Fajar Santoso, S.Sos.", jabatan: "Manajer Hubungan Klien" },
+            { nama: "Nadia Permata, A.Md.", jabatan: "Operator Teknis / Zoom Host" },
+            { nama: "Siti Nurhaliza, S.E.", jabatan: "Sekretaris / Notulis" }
+        ];
+
+        const participantsDaring = [
+            { nama: "Budi Hartono, S.T., M.T.", lokasi: "Kadis Kominfotik Kalsel" },
+            { nama: "Ahmad Yusuf, S.Kom.", lokasi: "Koortek Kominfo Kalsel" },
+            { nama: "H. Muhammad Amin, S.H., M.H.", lokasi: "Kadis Kominfo NTB" },
+            { nama: "Rini Ekawati, S.Sos.", lokasi: "Sekdinas Kominfo NTB" },
+            { nama: "Teguh Pradipto, S.T.", lokasi: "Sub-kontraktor IT" },
+            { nama: "Sarah Lee, M.B.A.", lokasi: "Konsultan PMO - KL (MYT)" },
+            { nama: "Putu Wijaya, S.Kom.", lokasi: "QA Lead B - Mobile" }
+        ];
+
+        // Timer States
+        let timeLeft = 80 * 60; // 80 mins
+        let isTimerRunning = false;
+        let timerInterval = null;
+        let currentTimerType = 'wajib';
+
+        // TAB SWITCHING
+        function switchTab(tabId) {
+            activeTab = tabId;
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            document.getElementById(`tab-${tabId}`).classList.remove('hidden');
+            document.getElementById(`tab-${tabId}`).classList.add('animate-fadeIn');
+
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.className = "nav-btn flex items-center gap-3 px-4 py-3 rounded-xl font-semibold text-sm whitespace-nowrap w-full transition text-slate-400 hover:text-white hover:bg-slate-900";
+            });
+            document.getElementById(`nav-${tabId}`).className = "nav-btn flex items-center gap-3 px-4 py-3 rounded-xl font-semibold text-sm whitespace-nowrap w-full transition bg-indigo-600 text-white shadow-lg shadow-indigo-600/10";
+        }
+
+        // POPUP TOAST SYSTEM
+        function showToast(message) {
+            const toast = document.getElementById('toast-notif');
+            const toastText = document.getElementById('toast-text');
+            toastText.textContent = message;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            toast.classList.add('translate-y-0', 'opacity-100');
+            setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+                toast.classList.remove('translate-y-0', 'opacity-100');
+            }, 3000);
+        }
+
+        // COPY TO CLIPBOARD
+        function copyToClipboard() {
+            const docTextarea = document.getElementById('doc-textarea');
+            docTextarea.select();
+            document.execCommand('copy');
+            showToast("Teks template berkas berhasil disalin!");
+        }
+
+        // RENDER DOCUMENT SELECTOR
+        function renderDocumentSelector() {
+            const grid = document.getElementById('doc-selector-grid');
+            grid.innerHTML = '';
+            dokumenList.forEach(doc => {
+                const isSelected = doc.id === selectedDocId;
+                const btn = document.createElement('button');
+                btn.className = `p-3 rounded-xl text-left border transition relative overflow-hidden ${isSelected ? 'bg-indigo-600/20 border-indigo-500 text-white' : 'bg-slate-900/60 border-slate-800 text-slate-400 hover:text-slate-200'}`;
+                btn.onclick = () => selectDocument(doc.id);
+                btn.innerHTML = `
+                    <div class="flex justify-between items-center mb-1">
+                        <span class="text-[9px] font-extrabold px-1.5 py-0.5 rounded uppercase tracking-wider bg-slate-950/80 text-indigo-300 border border-indigo-500/10">
+                            ${doc.tipe}
+                        </span>
+                        <span class="text-[9px] text-slate-500 font-medium">#${doc.id}</span>
+                    </div>
+                    <div class="text-xs font-bold truncate">${doc.nama}</div>
+                `;
+                grid.appendChild(btn);
+            });
+            updateDocWorkspace();
+        }
+
+        function selectDocument(id) {
+            selectedDocId = id;
+            renderDocumentSelector();
+        }
+
+        function updateDocWorkspace() {
+            const doc = dokumenList.find(d => d.id === selectedDocId);
+            document.getElementById('doc-meta-title').textContent = doc.nama;
+            document.getElementById('doc-meta-desc').textContent = doc.deskripsi;
+            document.getElementById('doc-meta-strategy').textContent = doc.strategi;
+            document.getElementById('doc-meta-weight').textContent = doc.bobot;
+            document.getElementById('doc-meta-filename').textContent = `dokumen_${doc.id}_${doc.nama.toLowerCase().replace(/ /g, '_')}.txt`;
+            document.getElementById('doc-textarea').value = doc.template.trim();
+
+            const badge = document.getElementById('doc-meta-badge');
+            badge.textContent = `Status: ${doc.tipe}`;
+            if (doc.tipe === 'Wajib') {
+                badge.className = "px-2.5 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-wide inline-block bg-emerald-500/10 text-emerald-400 border border-emerald-500/20";
+            } else {
+                badge.className = "px-2.5 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-wide inline-block bg-amber-500/10 text-amber-400 border border-amber-500/20";
+            }
+        }
+
+        // CHOOSE LAYOUT ELEMENT
+        function selectLayoutElement(elementId) {
+            // Reset SVGs state
+            document.getElementById('camera-range').className.baseVal = "transition-all opacity-0";
+            document.getElementById('audio-range-1').className.baseVal = "opacity-0 transition-opacity";
+            document.getElementById('audio-range-2').className.baseVal = "opacity-0 transition-opacity";
+            document.getElementById('node-camera').setAttribute('fill', '#1e293b');
+            document.getElementById('node-audio-1').setAttribute('fill', '#1e293b');
+            document.getElementById('node-audio-2').setAttribute('fill', '#1e293b');
+            document.getElementById('node-operator').setAttribute('fill', '#1e293b');
+
+            // Reset buttons
+            document.getElementById('btn-layout-camera').className = "w-full text-left p-3.5 rounded-xl border border-slate-800 bg-slate-950 transition";
+            document.getElementById('btn-layout-audio').className = "w-full text-left p-3.5 rounded-xl border border-slate-800 bg-slate-950 transition";
+            document.getElementById('btn-layout-operator').className = "w-full text-left p-3.5 rounded-xl border border-slate-800 bg-slate-950 transition";
+
+            if (elementId === 'camera') {
+                document.getElementById('camera-range').className.baseVal = "transition-all";
+                document.getElementById('node-camera').setAttribute('fill', '#6366f1');
+                document.getElementById('btn-layout-camera').className = "w-full text-left p-3.5 rounded-xl border border-indigo-500 bg-indigo-500/10 transition";
+            } else if (elementId === 'audio') {
+                document.getElementById('audio-range-1').className.baseVal = "transition-opacity";
+                document.getElementById('audio-range-2').className.baseVal = "transition-opacity";
+                document.getElementById('node-audio-1').setAttribute('fill', '#34d399');
+                document.getElementById('node-audio-2').setAttribute('fill', '#34d399');
+                document.getElementById('btn-layout-audio').className = "w-full text-left p-3.5 rounded-xl border border-emerald-500 bg-emerald-500/10 transition";
+            } else if (elementId === 'operator') {
+                document.getElementById('node-operator').setAttribute('fill', '#db2777');
+                document.getElementById('btn-layout-operator').className = "w-full text-left p-3.5 rounded-xl border border-pink-500 bg-pink-500/10 transition";
+            }
+        }
+
+        // TIMER FUNCTIONS
+        function setTimerType(type) {
+            currentTimerType = type;
+            isTimerRunning = false;
+            clearInterval(timerInterval);
+            document.getElementById('timer-ctrl-btn').innerHTML = `
+                <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                Mulai Simulasi
+            `;
+
+            document.getElementById('timer-badge-wajib').className = "px-3.5 py-2 rounded-full text-[10px] font-bold uppercase transition bg-slate-950 text-slate-400 border border-slate-800 hover:text-slate-200";
+            document.getElementById('timer-badge-simulasi1').className = "px-3.5 py-2 rounded-full text-[10px] font-bold uppercase transition bg-slate-950 text-slate-400 border border-slate-800 hover:text-slate-200";
+            document.getElementById('timer-badge-simulasi2').className = "px-3.5 py-2 rounded-full text-[10px] font-bold uppercase transition bg-slate-950 text-slate-400 border border-slate-800 hover:text-slate-200";
+
+            if (type === 'wajib') {
+                timeLeft = 80 * 60;
+                document.getElementById('timer-badge-wajib').className = "px-3.5 py-2 rounded-full text-[10px] font-bold uppercase transition bg-indigo-600 text-white";
+            } else if (type === 'simulasi1') {
+                timeLeft = 75 * 60;
+                document.getElementById('timer-badge-simulasi1').className = "px-3.5 py-2 rounded-full text-[10px] font-bold uppercase transition bg-indigo-600 text-white";
+            } else if (type === 'simulasi2') {
+                timeLeft = 110 * 60;
+                document.getElementById('timer-badge-simulasi2').className = "px-3.5 py-2 rounded-full text-[10px] font-bold uppercase transition bg-indigo-600 text-white";
+            }
+            updateTimerDisplay();
+        }
+
+        function updateTimerDisplay() {
+            const mins = Math.floor(timeLeft / 60);
+            const secs = timeLeft % 60;
+            document.getElementById('countdown-display').textContent = `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+        }
+
+        function toggleTimer() {
+            if (isTimerRunning) {
+                // Pause
+                isTimerRunning = false;
+                clearInterval(timerInterval);
+                document.getElementById('timer-ctrl-btn').innerHTML = `
+                    <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                    Lanjutkan Simulasi
+                `;
+            } else {
+                // Play
+                isTimerRunning = true;
+                timerInterval = setInterval(() => {
+                    if (timeLeft > 0) {
+                        timeLeft--;
+                        updateTimerDisplay();
+                    } else {
+                        clearInterval(timerInterval);
+                        isTimerRunning = false;
+                        showToast("Waktu Simulasi Telah Habis!");
+                    }
+                }, 1000);
+                document.getElementById('timer-ctrl-btn').innerHTML = `
+                    <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M10 9v6m4-6v6m7-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                    Jeda Simulasi
+                `;
+            }
+        }
+
+        function resetTimer() {
+            setTimerType(currentTimerType);
+        }
+
+        // RENDER CHECKLIST PROGRESS
+        function toggleDay(day) {
+            checkedDays[day] = !checkedDays[day];
+            renderDaysAccordion();
+            calculateProgress();
+        }
+
+        function calculateProgress() {
+            const total = Object.keys(checkedDays).length;
+            const completed = Object.values(checkedDays).filter(Boolean).length;
+            const percentage = Math.round((completed / total) * 100);
+
+            document.getElementById('progress-percent').textContent = `${percentage}% Tuntas`;
+            document.getElementById('progress-bar').style.width = `${percentage}%`;
+        }
+
+        function renderDaysAccordion() {
+            const container = document.getElementById('days-accordion-container');
+            container.innerHTML = '';
+
+            agendaDays.forEach(item => {
+                const isChecked = checkedDays[item.day];
+                const card = document.createElement('div');
+                card.className = `bg-slate-900 border ${isChecked ? 'border-emerald-500/30 bg-emerald-950/5' : 'border-slate-800'} rounded-2xl p-5 transition`;
+                
+                const taskListHTML = item.tasks.map(task => `<li>${task}</li>`).join('');
+
+                card.innerHTML = `
+                    <div class="flex justify-between items-start gap-4">
+                        <div class="flex items-start gap-3">
+                            <button onclick="toggleDay(${item.day})" class="mt-1 h-5.5 w-5.5 rounded-md border flex items-center justify-center transition ${isChecked ? 'bg-emerald-500 border-emerald-400 text-slate-950' : 'border-slate-700 bg-slate-950 hover:border-slate-500'}">
+                                ${isChecked ? `
+                                    <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                                    </svg>
+                                ` : ''}
+                            </button>
+                            <div>
+                                <h3 class="font-bold text-base ${isChecked ? 'text-slate-400 line-through' : 'text-white'}">
+                                    ${item.nama}
+                                </h3>
+                                <p class="text-xs text-indigo-400 font-semibold mt-0.5">${item.durasi} — Target: ${item.target}</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-4 pl-8 space-y-3">
+                        <ul class="text-xs text-slate-400 space-y-2 list-disc list-inside">
+                            ${taskListHTML}
+                        </ul>
+                        <div class="bg-slate-950/60 p-3 rounded-xl border border-slate-800 text-[11px] text-slate-300">
+                            <span class="font-bold text-indigo-400">Tips Sukses: </span> ${item.tips}
+                        </div>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        // RENDER PARTICIPANTS LIST
+        function renderParticipants() {
+            const luringGrid = document.getElementById('luring-participants-grid');
+            luringGrid.innerHTML = '';
+            participantsLuring.forEach(p => {
+                const card = document.createElement('div');
+                card.className = "bg-slate-950 p-2.5 rounded-xl border border-slate-800 flex items-center gap-2.5 shadow-inner";
+                card.innerHTML = `
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 shadow shadow-emerald-400 animate-pulse"></span>
+                    <div class="overflow-hidden">
+                        <p class="text-xs font-bold text-slate-300 truncate">${p.nama}</p>
+                        <p class="text-[10px] text-slate-500 truncate font-medium">${p.jabatan}</p>
+                    </div>
+                `;
+                luringGrid.appendChild(card);
+            });
+
+            const daringGrid = document.getElementById('daring-participants-grid');
+            daringGrid.innerHTML = '';
+            participantsDaring.forEach(p => {
+                const card = document.createElement('div');
+                card.className = "bg-slate-950 p-2.5 rounded-xl border border-indigo-500/10 flex items-center gap-2.5 shadow-inner";
+                card.innerHTML = `
+                    <span class="w-2 h-2 rounded-full bg-indigo-400 shadow shadow-indigo-400"></span>
+                    <div class="overflow-hidden">
+                        <p class="text-xs font-bold text-slate-300 truncate">${p.nama}</p>
+                        <p class="text-[10px] text-indigo-400 truncate font-semibold">${p.lokasi}</p>
+                    </div>
+                `;
+                daringGrid.appendChild(card);
+            });
+        }
+
+        // ON LOAD INITIALIZATION
+        window.onload = function() {
+            renderDocumentSelector();
+            renderDaysAccordion();
+            renderParticipants();
+            calculateProgress();
+        }
+    </script>
+</body>
+</html>
